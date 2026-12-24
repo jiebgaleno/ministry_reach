@@ -15,6 +15,7 @@ import { Ministries } from './globals/Ministries'
 import { Subscriptions } from './collections/Subscriptions'
 import { Subscriptions as SubscriptionsPage } from './globals/Subscriptions'
 import { ContactMessages } from './collections/ContactMessages'
+import { EmailSettings } from './globals/EmailSettings'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -51,7 +52,7 @@ export default buildConfig({
       })
     : undefined,
   collections: [Users, Media, Subscriptions, ContactMessages],
-  globals: [Home, About, Partners, Ministries, SubscriptionsPage],
+  globals: [Home, About, Partners, Ministries, SubscriptionsPage, EmailSettings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

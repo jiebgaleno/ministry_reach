@@ -97,6 +97,7 @@ export interface Config {
     partners: Partner;
     ministries: Ministry;
     subscriptions: Subscription;
+    'email-settings': EmailSetting;
   };
   globalsSelect: {
     home: HomeSelect<false> | HomeSelect<true>;
@@ -104,6 +105,7 @@ export interface Config {
     partners: PartnersSelect<false> | PartnersSelect<true>;
     ministries: MinistriesSelect<false> | MinistriesSelect<true>;
     subscriptions: SubscriptionsSelect<false> | SubscriptionsSelect<true>;
+    'email-settings': EmailSettingsSelect<false> | EmailSettingsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -599,6 +601,23 @@ export interface Ministry {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "email-settings".
+ */
+export interface EmailSetting {
+  id: number;
+  /**
+   * Gmail/address that receives contact form notifications. Leave blank to use environment fallbacks.
+   */
+  contactRecipientEmail?: string | null;
+  /**
+   * Gmail/address that receives subscription notifications. Leave blank to use environment fallbacks.
+   */
+  subscriptionRecipientEmail?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home_select".
  */
 export interface HomeSelect<T extends boolean = true> {
@@ -757,6 +776,17 @@ export interface MinistriesSelect<T extends boolean = true> {
         image?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "email-settings_select".
+ */
+export interface EmailSettingsSelect<T extends boolean = true> {
+  contactRecipientEmail?: T;
+  subscriptionRecipientEmail?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

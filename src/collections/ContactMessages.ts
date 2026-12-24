@@ -52,14 +52,29 @@ export const ContactMessages: CollectionConfig = {
       async ({ doc, operation, req }) => {
         if (operation !== 'create') return doc
 
+        let emailSettings: { contactRecipientEmail?: unknown } = {}
+        try {
+          emailSettings = await req.payload.findGlobal({
+            slug: 'email-settings',
+            overrideAccess: true,
+          })
+        } catch (error) {
+          console.warn(
+            'Email Settings global is unavailable; using environment recipient fallbacks.',
+            error,
+          )
+        }
         const recipient =
+          (typeof emailSettings.contactRecipientEmail === 'string'
+            ? emailSettings.contactRecipientEmail
+            : '') ||
           process.env.CONTACT_RECIPIENT_EMAIL ||
           process.env.EMAIL_RECIPIENT ||
           process.env.SMTP_USER
 
         if (!recipient) {
           console.warn(
-            'Contact message saved, but no email recipient is configured (CONTACT_RECIPIENT_EMAIL, EMAIL_RECIPIENT, or SMTP_USER).',
+            'Contact message saved, but no email recipient is configured in Payload or environment variables.',
           )
           return doc
         }

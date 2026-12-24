@@ -53,14 +53,29 @@ export const Subscriptions: CollectionConfig = {
       async ({ doc, operation, req }) => {
         if (operation !== 'create') return doc
 
+        let emailSettings: { subscriptionRecipientEmail?: unknown } = {}
+        try {
+          emailSettings = await req.payload.findGlobal({
+            slug: 'email-settings',
+            overrideAccess: true,
+          })
+        } catch (error) {
+          console.warn(
+            'Email Settings global is unavailable; using environment recipient fallbacks.',
+            error,
+          )
+        }
         const recipient =
+          (typeof emailSettings.subscriptionRecipientEmail === 'string'
+            ? emailSettings.subscriptionRecipientEmail
+            : '') ||
           process.env.SUBSCRIPTION_RECIPIENT_EMAIL ||
           process.env.EMAIL_RECIPIENT ||
           process.env.SMTP_USER
 
         if (!recipient) {
           console.warn(
-            'Subscription saved, but no email recipient is configured (SUBSCRIPTION_RECIPIENT_EMAIL, EMAIL_RECIPIENT, or SMTP_USER).',
+            'Subscription saved, but no email recipient is configured in Payload or environment variables.',
           )
           return doc
         }

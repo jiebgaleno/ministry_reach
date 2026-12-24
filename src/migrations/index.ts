@@ -5,6 +5,7 @@ import * as migration_20261208_060551_home_page_content from './20261208_060551_
 import * as migration_20261209_003000_partners_page_content from './20261209_003000_partners_page_content'
 import * as migration_20261217_000000_partners_content from './20261217_000000_partners_content'
 import * as migration_20261217_160000_ministries_page from './20261217_160000_ministries_page'
+import * as migration_20261224_000000_email_settings from './20261224_000000_email_settings'
 
 export const migrations = [
   {
@@ -41,5 +42,10 @@ export const migrations = [
     up: migration_20261217_160000_ministries_page.up,
     down: migration_20261217_160000_ministries_page.down,
     name: '20261217_160000_ministries_page',
+  },
+  {
+    up: migration_20261224_000000_email_settings.up,
+    down: migration_20261224_000000_email_settings.down,
+    name: '20261224_000000_email_settings',
   },
 ]
