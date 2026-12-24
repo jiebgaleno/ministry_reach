@@ -48,5 +48,41 @@ export const ContactMessages: CollectionConfig = {
         }
       },
     ],
+    afterChange: [
+      async ({ doc, operation, req }) => {
+        if (operation !== 'create') return doc
+
+        const recipient =
+          process.env.CONTACT_RECIPIENT_EMAIL ||
+          process.env.EMAIL_RECIPIENT ||
+          process.env.SMTP_USER
+
+        if (!recipient) {
+          console.warn(
+            'Contact message saved, but no email recipient is configured (CONTACT_RECIPIENT_EMAIL, EMAIL_RECIPIENT, or SMTP_USER).',
+          )
+          return doc
+        }
+
+        try {
+          await req.payload.sendEmail({
+            to: recipient,
+            replyTo: typeof doc.email === 'string' ? doc.email : undefined,
+            subject: `New contact message: ${String(doc.subject || 'No subject')}`,
+            text: [
+              `Name: ${String(doc.name || '')}`,
+              `Email: ${String(doc.email || '')}`,
+              `Subject: ${String(doc.subject || '')}`,
+              '',
+              String(doc.message || ''),
+            ].join('\n'),
+          })
+        } catch (error) {
+          console.error('Failed to send contact message notification.', error)
+        }
+
+        return doc
+      },
+    ],
   },
 }

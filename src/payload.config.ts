@@ -1,4 +1,5 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
@@ -18,6 +19,12 @@ import { ContactMessages } from './collections/ContactMessages'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+const smtpHost = process.env.SMTP_HOST
+const smtpUser = process.env.SMTP_USER
+const smtpPass = process.env.SMTP_PASS
+const smtpPort = Number(process.env.SMTP_PORT || 587)
+const smtpConfigured = Boolean(smtpHost && smtpUser && smtpPass)
+
 export default buildConfig({
   admin: {
     user: Users.slug,
@@ -25,6 +32,24 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
+  email: smtpConfigured
+    ? nodemailerAdapter({
+        defaultFromAddress: process.env.EMAIL_FROM_ADDRESS || smtpUser!,
+        defaultFromName: process.env.EMAIL_FROM_NAME || 'Ministry Reach',
+        skipVerify: process.env.SMTP_SKIP_VERIFY === 'true',
+        transportOptions: {
+          host: smtpHost,
+          port: smtpPort,
+          secure: process.env.SMTP_SECURE
+            ? process.env.SMTP_SECURE === 'true'
+            : smtpPort === 465,
+          auth: {
+            user: smtpUser,
+            pass: smtpPass,
+          },
+        },
+      })
+    : undefined,
   collections: [Users, Media, Subscriptions, ContactMessages],
   globals: [Home, About, Partners, Ministries, SubscriptionsPage],
   editor: lexicalEditor(),

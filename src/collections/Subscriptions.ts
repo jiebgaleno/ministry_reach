@@ -49,5 +49,39 @@ export const Subscriptions: CollectionConfig = {
         }
       },
     ],
+    afterChange: [
+      async ({ doc, operation, req }) => {
+        if (operation !== 'create') return doc
+
+        const recipient =
+          process.env.SUBSCRIPTION_RECIPIENT_EMAIL ||
+          process.env.EMAIL_RECIPIENT ||
+          process.env.SMTP_USER
+
+        if (!recipient) {
+          console.warn(
+            'Subscription saved, but no email recipient is configured (SUBSCRIPTION_RECIPIENT_EMAIL, EMAIL_RECIPIENT, or SMTP_USER).',
+          )
+          return doc
+        }
+
+        try {
+          await req.payload.sendEmail({
+            to: recipient,
+            replyTo: typeof doc.email === 'string' ? doc.email : undefined,
+            subject: 'New Ministry Reach subscription',
+            text: [
+              `Name: ${String(doc.firstName || '')} ${String(doc.lastName || '')}`,
+              `Email: ${String(doc.email || '')}`,
+              `Subscribed: ${doc.subscribed ? 'Yes' : 'No'}`,
+            ].join('\n'),
+          })
+        } catch (error) {
+          console.error('Failed to send subscription notification.', error)
+        }
+
+        return doc
+      },
+    ],
   },
 }
