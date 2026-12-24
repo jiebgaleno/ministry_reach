@@ -1,0 +1,27 @@
+export const homePageDefaults = {
+  heroHeading: 'Ministry Reach',
+  heroBackground: null,
+  familyEyebrow: 'A little about us',
+  familyHeading: 'Our Family',
+  familyCopy: 'Daniel and Lily...',
+  familyImage: null,
+  familyImageAlt: 'Daniel and Lily together outdoors',
+  danielEyebrow: 'Our journey',
+  danielHeading: "Daniel's Story",
+  danielCopy:
+    'Daniel is a passionate individual who has dedicated his life to serving others. His journey began in his early years, where he discovered a deep sense of purpose and a desire to make a positive impact on the world around him. Through his experiences, Daniel has developed a unique perspective that drives his commitment to helping those in need.',
+  danielImage: null,
+  danielImageAlt: 'Daniel smiling outdoors',
+  lilyEyebrow: 'Her journey',
+  lilyHeading: "Lily's Story",
+  lilyCopy: "Lily's story is coming soon.",
+  lilyImage: null,
+  lilyImageAlt: 'Lily smiling outdoors',
+  prayerEyebrow: 'Together in prayer',
+  prayerHeading: 'Pray with us',
+  prayerCopy:
+    "Wherever you are in the world, you can share a prayer request with our ministry. We'd be honored to pray with you.",
+  prayerFormUrl: '',
+  prayerFormButtonLabel: 'Send a prayer request',
+  prayerFormUnavailableLabel: 'Prayer form coming soon',
+}

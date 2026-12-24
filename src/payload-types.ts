@@ -69,6 +69,8 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    subscriptions: Subscription;
+    'contact-messages': ContactMessage;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -78,17 +80,31 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    subscriptions: SubscriptionsSelect<false> | SubscriptionsSelect<true>;
+    'contact-messages': ContactMessagesSelect<false> | ContactMessagesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
   };
   db: {
-    defaultIDType: string;
+    defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    home: Home;
+    about: About;
+    partners: Partner;
+    ministries: Ministry;
+    subscriptions: Subscription;
+  };
+  globalsSelect: {
+    home: HomeSelect<false> | HomeSelect<true>;
+    about: AboutSelect<false> | AboutSelect<true>;
+    partners: PartnersSelect<false> | PartnersSelect<true>;
+    ministries: MinistriesSelect<false> | MinistriesSelect<true>;
+    subscriptions: SubscriptionsSelect<false> | SubscriptionsSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -122,7 +138,7 @@ export interface UserAuthOperations {
  * via the `definition` "users".
  */
 export interface User {
-  id: string;
+  id: number;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -148,7 +164,7 @@ export interface User {
  * via the `definition` "media".
  */
 export interface Media {
-  id: string;
+  id: number;
   alt: string;
   updatedAt: string;
   createdAt: string;
@@ -164,10 +180,36 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subscriptions".
+ */
+export interface Subscription {
+  id: number;
+  firstName: string;
+  lastName: string;
+  email: string;
+  subscribed: boolean;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-messages".
+ */
+export interface ContactMessage {
+  id: number;
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
-  id: string;
+  id: number;
   key: string;
   data:
     | {
@@ -184,20 +226,28 @@ export interface PayloadKv {
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
-  id: string;
+  id: number;
   document?:
     | ({
         relationTo: 'users';
-        value: string | User;
+        value: number | User;
       } | null)
     | ({
         relationTo: 'media';
-        value: string | Media;
+        value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'subscriptions';
+        value: number | Subscription;
+      } | null)
+    | ({
+        relationTo: 'contact-messages';
+        value: number | ContactMessage;
       } | null);
   globalSlug?: string | null;
   user: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   };
   updatedAt: string;
   createdAt: string;
@@ -207,10 +257,10 @@ export interface PayloadLockedDocument {
  * via the `definition` "payload-preferences".
  */
 export interface PayloadPreference {
-  id: string;
+  id: number;
   user: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   };
   key?: string | null;
   value?:
@@ -230,7 +280,7 @@ export interface PayloadPreference {
  * via the `definition` "payload-migrations".
  */
 export interface PayloadMigration {
-  id: string;
+  id: number;
   name?: string | null;
   batch?: number | null;
   updatedAt: string;
@@ -279,6 +329,30 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subscriptions_select".
+ */
+export interface SubscriptionsSelect<T extends boolean = true> {
+  firstName?: T;
+  lastName?: T;
+  email?: T;
+  subscribed?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-messages_select".
+ */
+export interface ContactMessagesSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  subject?: T;
+  message?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -316,6 +390,376 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home".
+ */
+export interface Home {
+  id: number;
+  /**
+   * Screen-reader heading displayed over the hero image.
+   */
+  heroHeading?: string | null;
+  /**
+   * Optional. Leave empty to keep the current background image.
+   */
+  heroBackground?: (number | null) | Media;
+  familyEyebrow?: string | null;
+  familyHeading?: string | null;
+  familyCopy?: string | null;
+  familyImage?: (number | null) | Media;
+  familyImageAlt?: string | null;
+  danielEyebrow?: string | null;
+  danielHeading?: string | null;
+  danielCopy?: string | null;
+  danielImage?: (number | null) | Media;
+  danielImageAlt?: string | null;
+  lilyEyebrow?: string | null;
+  lilyHeading?: string | null;
+  lilyCopy?: string | null;
+  lilyImage?: (number | null) | Media;
+  lilyImageAlt?: string | null;
+  prayerEyebrow?: string | null;
+  prayerHeading?: string | null;
+  prayerCopy?: string | null;
+  /**
+   * Paste the public Google Forms share link. Visitors will open it in a new tab.
+   */
+  prayerFormUrl?: string | null;
+  prayerFormButtonLabel?: string | null;
+  prayerFormUnavailableLabel?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about".
+ */
+export interface About {
+  id: number;
+  missionVisionEyebrow: string;
+  missionVisionTitle: string;
+  missionLabel: string;
+  mission: string;
+  visionLabel: string;
+  vision: string;
+  scriptureReference: string;
+  scripture: string;
+  faithEyebrow: string;
+  faithTitle: string;
+  faithSubtitle: string;
+  coreDoctrines?:
+    | {
+        title: string;
+        body: string;
+        id?: string | null;
+      }[]
+    | null;
+  secondaryDoctrinesTitle: string;
+  secondaryDoctrines?:
+    | {
+        title: string;
+        body: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "partners".
+ */
+export interface Partner {
+  id: number;
+  eyebrow?: string | null;
+  heading?: string | null;
+  intro?: string | null;
+  pastorsHeading?: string | null;
+  pastorsCopy?: string | null;
+  /**
+   * Add, edit, or reorder pastor profiles shown on the Partners page.
+   */
+  pastors?:
+    | {
+        name: string;
+        position: string;
+        bio?: string | null;
+        photo?: (number | null) | Media;
+        /**
+         * The percentage is calculated from the number of named supporters divided by this goal.
+         */
+        supportGoal: number;
+        /**
+         * Add one row per person supporting this ministry.
+         */
+        supporters?:
+          | {
+              name: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  volunteersHeading?: string | null;
+  volunteersCopy?: string | null;
+  /**
+   * Add, edit, or reorder volunteer profiles shown on the Partners page.
+   */
+  volunteers?:
+    | {
+        name: string;
+        position: string;
+        bio?: string | null;
+        photo?: (number | null) | Media;
+        /**
+         * The percentage is calculated from the number of named supporters divided by this goal.
+         */
+        supportGoal: number;
+        /**
+         * Add one row per person supporting this ministry.
+         */
+        supporters?:
+          | {
+              name: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  missionBoardHeading?: string | null;
+  /**
+   * Paste the full external URL, including https://.
+   */
+  missionBoardLink?: string | null;
+  sendingChurchHeading?: string | null;
+  /**
+   * Paste the full external URL, including https://.
+   */
+  sendingChurchLink?: string | null;
+  signupEyebrow?: string | null;
+  signupHeading?: string | null;
+  signupCopy?: string | null;
+  /**
+   * Paste the public Google Forms share link. Visitors will open it in a new tab.
+   */
+  signupFormUrl?: string | null;
+  signupButtonLabel?: string | null;
+  signupUnavailableLabel?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ministries".
+ */
+export interface Ministry {
+  id: number;
+  pageHeading?: string | null;
+  inReachHeading?: string | null;
+  /**
+   * Add, edit, or reorder InReach ministry ministries.
+   */
+  inReach?:
+    | {
+        title: string;
+        description?: string | null;
+        image?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  outreachHeading?: string | null;
+  /**
+   * Add, edit, or reorder Outreach ministry ministries.
+   */
+  outreach?:
+    | {
+        title: string;
+        description?: string | null;
+        image?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  buildingProjectsHeading?: string | null;
+  buildingProjects?:
+    | {
+        title: string;
+        description?: string | null;
+        progress?: number | null;
+        donateLink?: string | null;
+        image?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home_select".
+ */
+export interface HomeSelect<T extends boolean = true> {
+  heroHeading?: T;
+  heroBackground?: T;
+  familyEyebrow?: T;
+  familyHeading?: T;
+  familyCopy?: T;
+  familyImage?: T;
+  familyImageAlt?: T;
+  danielEyebrow?: T;
+  danielHeading?: T;
+  danielCopy?: T;
+  danielImage?: T;
+  danielImageAlt?: T;
+  lilyEyebrow?: T;
+  lilyHeading?: T;
+  lilyCopy?: T;
+  lilyImage?: T;
+  lilyImageAlt?: T;
+  prayerEyebrow?: T;
+  prayerHeading?: T;
+  prayerCopy?: T;
+  prayerFormUrl?: T;
+  prayerFormButtonLabel?: T;
+  prayerFormUnavailableLabel?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about_select".
+ */
+export interface AboutSelect<T extends boolean = true> {
+  missionVisionEyebrow?: T;
+  missionVisionTitle?: T;
+  missionLabel?: T;
+  mission?: T;
+  visionLabel?: T;
+  vision?: T;
+  scriptureReference?: T;
+  scripture?: T;
+  faithEyebrow?: T;
+  faithTitle?: T;
+  faithSubtitle?: T;
+  coreDoctrines?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        id?: T;
+      };
+  secondaryDoctrinesTitle?: T;
+  secondaryDoctrines?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "partners_select".
+ */
+export interface PartnersSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  intro?: T;
+  pastorsHeading?: T;
+  pastorsCopy?: T;
+  pastors?:
+    | T
+    | {
+        name?: T;
+        position?: T;
+        bio?: T;
+        photo?: T;
+        supportGoal?: T;
+        supporters?:
+          | T
+          | {
+              name?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  volunteersHeading?: T;
+  volunteersCopy?: T;
+  volunteers?:
+    | T
+    | {
+        name?: T;
+        position?: T;
+        bio?: T;
+        photo?: T;
+        supportGoal?: T;
+        supporters?:
+          | T
+          | {
+              name?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  missionBoardHeading?: T;
+  missionBoardLink?: T;
+  sendingChurchHeading?: T;
+  sendingChurchLink?: T;
+  signupEyebrow?: T;
+  signupHeading?: T;
+  signupCopy?: T;
+  signupFormUrl?: T;
+  signupButtonLabel?: T;
+  signupUnavailableLabel?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ministries_select".
+ */
+export interface MinistriesSelect<T extends boolean = true> {
+  pageHeading?: T;
+  inReachHeading?: T;
+  inReach?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        id?: T;
+      };
+  outreachHeading?: T;
+  outreach?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        id?: T;
+      };
+  buildingProjectsHeading?: T;
+  buildingProjects?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        progress?: T;
+        donateLink?: T;
+        image?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

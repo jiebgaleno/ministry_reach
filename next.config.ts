@@ -10,6 +10,18 @@ const nextConfig: NextConfig = {
   images: {
     localPatterns: [
       {
+        pathname: '/WordMark.Logo.png',
+      },
+      {
+        pathname: '/family.jpg',
+      },
+      {
+        pathname: '/daniel.jpg',
+      },
+      {
+        pathname: '/lily.jpg',
+      },
+      {
         pathname: '/api/media/file/**',
       },
     ],
