@@ -600,17 +600,19 @@ export interface Ministry {
   createdAt?: string | null;
 }
 /**
+ * Set the Gmail addresses that should receive Contact and Subscription form messages.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "email-settings".
  */
 export interface EmailSetting {
   id: number;
   /**
-   * Gmail/address that receives contact form notifications. Leave blank to use environment fallbacks.
+   * Enter the Gmail address that should receive new Contact form messages.
    */
   contactRecipientEmail?: string | null;
   /**
-   * Gmail/address that receives subscription notifications. Leave blank to use environment fallbacks.
+   * Enter the Gmail address that should receive new Subscription notifications.
    */
   subscriptionRecipientEmail?: string | null;
   updatedAt?: string | null;

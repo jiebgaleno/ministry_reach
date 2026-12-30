@@ -2,7 +2,12 @@ import type { GlobalConfig } from 'payload'
 
 export const EmailSettings: GlobalConfig = {
   slug: 'email-settings',
-  label: 'Email Settings',
+  label: 'Email & Gmail Settings',
+  admin: {
+    group: 'Settings',
+    description:
+      'Set the Gmail addresses that should receive Contact and Subscription form messages.',
+  },
   access: {
     read: ({ req: { user } }) => Boolean(user),
     update: ({ req: { user } }) => Boolean(user),
@@ -10,22 +15,22 @@ export const EmailSettings: GlobalConfig = {
   fields: [
     {
       name: 'contactRecipientEmail',
-      label: 'Contact message recipient',
+      label: 'Gmail address for Contact messages',
       type: 'email',
       required: false,
       admin: {
         description:
-          'Gmail/address that receives contact form notifications. Leave blank to use environment fallbacks.',
+          'Enter the Gmail address that should receive new Contact form messages.',
       },
     },
     {
       name: 'subscriptionRecipientEmail',
-      label: 'Subscription recipient',
+      label: 'Gmail address for Subscriptions',
       type: 'email',
       required: false,
       admin: {
         description:
-          'Gmail/address that receives subscription notifications. Leave blank to use environment fallbacks.',
+          'Enter the Gmail address that should receive new Subscription notifications.',
       },
     },
   ],
